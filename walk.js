@@ -209,6 +209,7 @@ var el = $(sel); if (el) el.hidden = true;
 });
 if (s) { s.hidden = false; s.classList.add('in'); }
 if (c) c.hidden = false;
+document.body.classList.add('walking');
 paintShops(); paintHp();
 loop();
 CS.beep(620, 0.09, 'sine');
@@ -219,6 +220,7 @@ if (w.raf) cancelAnimationFrame(w.raf);
 var s = $('#walkScene'), c = $('#wControls');
 if (s) s.hidden = true;
 if (c) c.hidden = true;
+document.body.classList.remove('walking');
 ['#street', '#queue', '.bar', '.counter'].forEach(function (sel) {
 var el = $(sel); if (el) el.hidden = false;
 });
