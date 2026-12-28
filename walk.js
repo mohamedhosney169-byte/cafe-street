@@ -35,10 +35,12 @@ if ($('#walkScene')) return;
 var s = document.createElement('section');
 s.className = 'walkScene'; s.id = 'walkScene'; s.hidden = true;
 s.innerHTML =
-'<div class="w-sky"></div>' +
-'<div class="w-shops" id="wShops"></div>' +
+'<div class="w-sky"><i class="w-sun"></i><i class="w-cloud c1"></i><i class="w-cloud c2"></i></div>' +
+'<div class="w-blds" id="wShops"></div>' +
+'<div class="w-lamps" id="wLamps"></div>' +
 '<div class="w-pave"></div>' +
 '<div class="w-road"></div>' +
+'<div class="w-cars" id="wCars"></div>' +
 '<div class="w-me" id="wMe">' + svgChar() + '</div>' +
 '<div class="w-hint" id="wHint">امشي بـ ◀ ▶ — واجري بالزرار الأحمر</div>' +
 '<button class="w-enter" id="wEnter" hidden>ادخل</button>';
@@ -70,10 +72,23 @@ el.addEventListener('pointerleave', function () { set(false); });
 function paintShops() {
 var box = $('#wShops');
 if (!box) return;
-box.innerHTML = PLACES.map(function (p) {
+var cols = ['#c8b49b', '#bda88f', '#d0bda4', '#b3a089', '#c4b096', '#cdb89f', '#b9a58c'];
+box.innerHTML = PLACES.map(function (p, i) {
 var locked = p.need && S.level < p.need;
-return '<div class="wshop' + (locked ? ' locked' : '') + '" style="left:' + p.x + '%">' +
-'<span>' + (locked ? '🔒' : p.ic) + '</span><b>' + p.name + '</b></div>';
+return '<div class="bld' + (locked ? ' locked' : '') + '" style="left:' + p.x + '%;background:' + cols[i % cols.length] + '">' +
+'<i class="b-top"></i>' +
+'<b class="b-sign">' + (locked ? '🔒 ' : '') + p.name + '</b>' +
+'<span class="b-win">' + (locked ? '🔒' : p.ic) + '</span>' +
+'<i class="b-door"></i>' +
+'<i class="b-base"></i></div>';
+}).join('');
+var lamps = $('#wLamps');
+if (lamps) lamps.innerHTML = [10, 32, 57, 82].map(function (x) {
+return '<i class="w-lamp" style="left:' + x + '%"></i>';
+}).join('');
+var cars = $('#wCars');
+if (cars) cars.innerHTML = [[18, '#c0563f'], [63, '#3f6ec0']].map(function (c) {
+return '<i class="w-car" style="left:' + c[0] + '%;background:' + c[1] + '"></i>';
 }).join('');
 }
 function jump() {
@@ -160,7 +175,7 @@ if (!w.on) return;
 var sp = w.run ? 1.9 : 0.9;
 if (w.left) { w.x -= sp; w.facing = -1; }
 if (w.right) { w.x += sp; w.facing = 1; }
-w.x = Math.max(5, Math.min(91, w.x));
+w.x = Math.max(6, Math.min(86, w.x));
 var me = $('#wMe');
 if (me) {
 me.style.left = w.x + '%';
@@ -170,7 +185,15 @@ me.classList.toggle('walking', !!(w.left || w.right) && !w.run);
 }
 var n = near();
 var e = $('#wEnter');
-if (e) { e.hidden = !n; if (n) e.textContent = 'ادخل ' + n.name; }
+if (e) {
+e.hidden = !n;
+if (n) {
+e.textContent = 'ادخل ' + n.name;
+e.style.left = n.x + '%';
+e.style.insetInlineEnd = 'auto';
+e.style.transform = 'translateX(-50%)';
+}
+}
 if (Date.now() - w.lastHurt > 5000 && S.hp < 100) {
 S.hp = Math.min(100, S.hp + 1.2);
 paintHp();
