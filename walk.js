@@ -160,7 +160,7 @@ if (!w.on) return;
 var sp = w.run ? 1.9 : 0.9;
 if (w.left) { w.x -= sp; w.facing = -1; }
 if (w.right) { w.x += sp; w.facing = 1; }
-w.x = Math.max(2, Math.min(96, w.x));
+w.x = Math.max(5, Math.min(91, w.x));
 var me = $('#wMe');
 if (me) {
 me.style.left = w.x + '%';
