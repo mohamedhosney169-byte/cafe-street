@@ -635,7 +635,11 @@ var SHOPS = [
 { id: 'grocery', name: 'بقالة سيد', open: 7, close: 23, ic: '🥫' },
 { id: 'phone', name: 'موبايلات', open: 10, close: 20, ic: '📱' },
 { id: 'bank', name: 'البنك', open: 9, close: 14, ic: '🏦' },
-{ id: 'club', name: 'النادي', open: 9, close: 22, ic: '🏅' }
+{ id: 'club', name: 'النادي', open: 9, close: 22, ic: '🏅' },
+{ id: 'restaurant', name: 'مطعم', open: 11, close: 23, ic: '🍽️', need: 2 },
+{ id: 'workshop', name: 'ورشة', open: 8, close: 18, ic: '🔧', need: 3 },
+{ id: 'showroom', name: 'معرض عربيات', open: 10, close: 20, ic: '🚗', need: 4 },
+{ id: 'company', name: 'شركة كبيرة', open: 9, close: 17, ic: '🏢', need: 5 }
 ];
 function hourNow() { return (S.dayMin || 480) / 60; }
 function isOpen(s) { var h = hourNow(); return h >= s.open && h < s.close; }
@@ -654,12 +658,13 @@ st.innerHTML =
 '</div>' +
 '<div class="sk-shops">' +
 SHOPS.map(function (s) {
-var open = isOpen(s);
-return '<button class="sk-shop' + (open ? '' : ' shut') + '" data-shop="' + s.id + '">' +
+var locked = s.need && S.level < s.need;
+var open = isOpen(s) && !locked;
+return '<button class="sk-shop' + (open ? '' : ' shut') + (locked ? ' locked' : '') + '" data-shop="' + s.id + '">' +
 '<span class="ssign">' + s.name + '</span>' +
 '<span class="sfront"><i>' + s.ic + '</i></span>' +
 '<span class="shutter"></span>' +
-'<span class="shours">' + s.open + ':00–' + s.close + ':00</span>' +
+'<span class="shours">' + (locked ? '🔒 مستوى ' + s.need + ' (انت ' + S.level + ')' : s.open + ':00–' + s.close + ':00') + '</span>' +
 '</button>';
 }).join('') +
 '</div>' +
@@ -680,12 +685,21 @@ function shopTap(id) {
 var s = null;
 SHOPS.forEach(function (x) { if (x.id === id) s = x; });
 if (!s) return;
+if (s.need && S.level < s.need) {
+CS.toast('🔒 ' + s.name + ' محتاج مستوى ' + s.need + ' — انت مستوى ' + S.level);
+CS.beep(200, 0.14, 'sawtooth');
+return;
+}
 if (isOpen(s)) {
 CS.toast(s.name + ' فاتح — تقدر تدخل');
 if (s.id === 'clothes' && window.CSClothes) window.CSClothes.open();
 if (s.id === 'phone' && window.CSShops) window.CSShops.openPhone();
 if (s.id === 'bank' && window.CSShops) window.CSShops.openBank();
 if (s.id === 'club' && window.CSSport) window.CSSport.open();
+if (s.id === 'restaurant') CS.toast('🍽️ المطعم فاتح — تقدر تشتغل شيف مساعد');
+if (s.id === 'workshop') CS.toast('🔧 الورشة فاتحة — تقدر تشتغل فيها');
+if (s.id === 'showroom') CS.toast('🚗 المعرض فاتح — تقدر تشوف عربيات');
+if (s.id === 'company') CS.toast('🏢 الشركة فاتحة — تقدر تقدم على وظيفة مكتبية');
 if (s.id === 'cafe') { if ($('#sceneBtn')) $('#sceneBtn').click(); }
 } else {
 CS.toast('🔒 ' + s.name + ' مقفول — بيفتح ' + s.open + ':00');
