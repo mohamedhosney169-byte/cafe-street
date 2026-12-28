@@ -297,6 +297,9 @@ paintQueue();
 var toastT = null;
 function toast(msg) {
 var t = $('#toast');
+var modalOpen = Array.prototype.some.call(document.querySelectorAll('.modal'), function (m) { return !m.hidden; });
+t.style.top = modalOpen ? '12px' : '';
+t.style.bottom = modalOpen ? 'auto' : '';
 t.textContent = msg; t.hidden = false;
 clearTimeout(toastT);
 toastT = setTimeout(function () { t.hidden = true; }, 2200);
@@ -754,7 +757,7 @@ var room = $('#kRoom'), x = 40;
 if (btn && room) {
 var rb = room.getBoundingClientRect(), bb = btn.getBoundingClientRect();
 x = ((bb.left - rb.left) / rb.width) * 100;
-x = Math.max(2, Math.min(62, x));
+x = Math.max(2, Math.min(54, x));
 }
 walkTo(x);
 k.busy = true;
