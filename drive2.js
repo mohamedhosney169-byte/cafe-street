@@ -59,6 +59,8 @@ loop();
 }
 function close() {
 st.on = false;
+var t = document.querySelector('#toast');
+if (t) t.hidden = true;
 if (st.raf) cancelAnimationFrame(st.raf);
 st.raf = null;
 var o = $('#drive2');
@@ -91,7 +93,7 @@ c.hit = true;
 S.car.damage = Math.min(100, S.car.damage + 12);
 st.speed = Math.max(0, st.speed - 5);
 CS.beep(160, 0.18, 'sawtooth');
-CS.toast('💥 خبطة! العربية اتضررت');
+if (st.on) CS.toast('💥 خبطة! العربية اتضررت');
 paintHud();
 }
 });
@@ -99,7 +101,7 @@ DEST.forEach(function (d) {
 if (!d.done && st.pos >= d.at) {
 d.done = true;
 $('#dDest').textContent = d.name;
-CS.toast('📍 وصلت ' + d.name);
+if (st.on) CS.toast('📍 وصلت ' + d.name);
 CS.beep(900, 0.14, 'sine');
 S.car.trips += 1;
 setTimeout(function () { arrive(d); }, 700);
