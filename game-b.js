@@ -237,7 +237,7 @@ CS.save();
 paintName();
 w.classList.add('out');
 setTimeout(function () { w.remove(); }, 320);
-CS.beep(880, 0.16, 'sine');
+try { if (window.CSAudio) CSAudio.play('coin'); } catch (e) {}
 if (window.CSMusicStart) CSMusicStart();
 });
 setTimeout(function () { nameIn.focus(); }, 300);
@@ -584,7 +584,40 @@ s.addEventListener('click', function () { buildModals(); paintCV(); $('#cvResult
 bar.appendChild(s);
 });
 }
+if (!$('#quitBtn')) {
+var q = document.createElement('button');
+q.id = 'quitBtn'; q.className = 'hudchip';
+q.textContent = '🚪 اسيب الشغل';
+q.addEventListener('click', quitAsk);
+bar.appendChild(q);
+}
 paintHud();
+}
+function quitAsk() {
+var m = sheetQuit();
+$('#quitBody').innerHTML = '<div class="taskBig">تسيب شغل الكافيه؟</div>' +
+'<p class="hint">لو سيبت الشغل، الكافيه هيبقى مقفول عليك 3 أيام زي الطرد بالظبط، وبعدها تقدر تقدم تاني.</p>' +
+'<button class="btn danger" id="quitYes">أيوة، هسيب الشغل</button>' +
+'<button class="btn ghost" id="quitNo">لأ، هكمل</button>';
+$('#quitNo').addEventListener('click', function () { m.hidden = true; });
+$('#quitYes').addEventListener('click', function () {
+m.hidden = true;
+S.firedUntil = S.day + 3;
+CS.save(); paintHud();
+CS.toast('🚪 سيبت الشغل — الكافيه مقفول 3 أيام');
+CS.beep(220, 0.2, 'sawtooth');
+});
+m.hidden = false;
+}
+function sheetQuit() {
+var m = $('#quitModal');
+if (m) return m;
+m = document.createElement('div');
+m.className = 'modal'; m.id = 'quitModal'; m.hidden = true;
+m.innerHTML = '<div class="sheet"><h2>🚪 سيب الشغل</h2><div id="quitBody"></div></div>';
+document.body.appendChild(m);
+m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+return m;
 }
 if (document.readyState === 'complete') setTimeout(function () { buildModals(); addChips(); }, 700);
 else window.addEventListener('load', function () { setTimeout(function () { buildModals(); addChips(); }, 700); });
