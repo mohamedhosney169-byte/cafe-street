@@ -369,7 +369,7 @@ var RANKS = [
 ];
 function rank() { return RANKS[Math.min(S.rank, RANKS.length - 1)]; }
 function isFired() { return S.firedUntil > S.day; }
-function firedLeft() { return Math.max(0, S.firedUntil - S.day + 1); }
+function firedLeft() { return Math.max(0, S.firedUntil - S.day); }
 window.CSOn = window.CSOn || {};
 var prevServe = window.CSOn.serve;
 window.CSOn.serve = function (d) {
@@ -396,7 +396,7 @@ if (m) {
 $('#firedBody').innerHTML =
 '<div class="taskBig">المدير طردك 3 أيام 😤</div>' +
 '<p class="hint">الكاش خلص لأن زباين مشيوا مستنيين. الكافيه مقفول عليك ' + firedLeft() + ' أيام.</p>' +
-'<div class="rowline"><span>أيام الطرد الباقية</span><b>' + firedLeft() + '</b></div>' +
+'<div class="rowline"><span>أيام الطرد الباقية</span><b>' + firedLeft() + ' من 3</b></div>' +
 '<p class="hint">تقدر تشتغل شغل حلال (توصيل/وردية في محل) بفلوس قليلة ومفيش مشاكل، أو تسرق بفلوس أسرع بس ممكن البوليس يمسكك وتتسجل قضية في ملفك.</p>' +
 '<button class="btn primary" id="goWork">🚚 شغل حلال</button>' +
 '<button class="btn danger" id="goSteal">🥷 سرقة</button>';
@@ -598,11 +598,11 @@ var $ = function (s) { return document.querySelector(s); };
 var S = window.CS.state;
 var SHOPS = [
 { id: 'cafe', name: 'كافيه الشارع', open: 8, close: 22, ic: '☕' },
-{ id: 'clothes', name: 'محل هدوم', open: 10, close: 21, ic: '👕' },
-{ id: 'grocery', name: 'بقالة الحاج سيد', open: 7, close: 23, ic: '🥫' },
-{ id: 'phone', name: 'محل موبايلات', open: 10, close: 20, ic: '📱' },
+{ id: 'clothes', name: 'هدوم', open: 10, close: 21, ic: '👕' },
+{ id: 'grocery', name: 'بقالة سيد', open: 7, close: 23, ic: '🥫' },
+{ id: 'phone', name: 'موبايلات', open: 10, close: 20, ic: '📱' },
 { id: 'bank', name: 'البنك', open: 9, close: 14, ic: '🏦' },
-{ id: 'club', name: 'النادي الرياضي', open: 9, close: 22, ic: '🏅' }
+{ id: 'club', name: 'النادي', open: 9, close: 22, ic: '🏅' }
 ];
 function hourNow() { return (S.dayMin || 480) / 60; }
 function isOpen(s) { var h = hourNow(); return h >= s.open && h < s.close; }
