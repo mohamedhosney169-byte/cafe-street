@@ -630,16 +630,16 @@ window.CSCareer = { review: review, fire: fire, isFired: isFired };
 var $ = function (s) { return document.querySelector(s); };
 var S = window.CS.state;
 var SHOPS = [
-{ id: 'cafe', name: 'كافيه الشارع', open: 8, close: 22, ic: '☕' },
+{ id: 'cafe', name: 'الكافيه', open: 8, close: 22, ic: '☕' },
 { id: 'clothes', name: 'هدوم', open: 10, close: 21, ic: '👕' },
-{ id: 'grocery', name: 'بقالة سيد', open: 7, close: 23, ic: '🥫' },
-{ id: 'phone', name: 'موبايلات', open: 10, close: 20, ic: '📱' },
+{ id: 'grocery', name: 'بقالة', open: 7, close: 23, ic: '🥫' },
+{ id: 'phone', name: 'موبايل', open: 10, close: 20, ic: '📱' },
 { id: 'bank', name: 'البنك', open: 9, close: 14, ic: '🏦' },
 { id: 'club', name: 'النادي', open: 9, close: 22, ic: '🏅' },
 { id: 'restaurant', name: 'مطعم', open: 11, close: 23, ic: '🍽️', need: 2 },
 { id: 'workshop', name: 'ورشة', open: 8, close: 18, ic: '🔧', need: 3 },
-{ id: 'showroom', name: 'معرض عربيات', open: 10, close: 20, ic: '🚗', need: 4 },
-{ id: 'company', name: 'شركة كبيرة', open: 9, close: 17, ic: '🏢', need: 5 }
+{ id: 'showroom', name: 'معرض', open: 10, close: 20, ic: '🚗', need: 4 },
+{ id: 'company', name: 'شركة', open: 9, close: 17, ic: '🏢', need: 5 }
 ];
 function hourNow() { return (S.dayMin || 480) / 60; }
 function isOpen(s) { var h = hourNow(); return h >= s.open && h < s.close; }
